@@ -11,3 +11,13 @@ Benham (Smartodds, Brentford, FC Midtjylland): sonuçlara değil süreç verisin
 6. **Kasa yönetimi:** Tekli değer bahislerinde pay = çeyrek Kelly (kasanın %'si). Kuponlara kasanın küçük, sabit bir kısmı (ör. %0.5-1) ayrılır.
 7. **Ölçüm:** Kısa vadeli sonuç değil, kapanış oranını geçmek (CLV) ve uzun vadeli ROI ölçülür (`model.py kapanis <tarih>`). istatistik.md'de seçimler değer/nötr/negatif olarak ayrı izlenir.
 8. **Duran top ve detay:** Korner/kart/İY pazarları `model.py istat` verisiyle seçilir, tahminle değil.
+
+## Çok kaynaklı uzlaşı (06.12.2026'dan itibaren)
+Sportsmole artık tek kaynak değil; 8 bağımsız kaynaktan biri (`tools/kaynaklar.py uzlasi <tarih>`):
+vitibet, statarea, zulubet (olasılık) · scorepredictor, footballpredictions.com, sportsmole, footballwhispers (skor/tahmin) · olbg (bahisçi oyları).
+
+Bir seçim ancak üç şart birlikte sağlanırsa alınır:
+1. **Kaynak uzlaşısı:** en az 4 kaynak, oy verenlerin ≥%75'i aynı sonuç ("UZLAŞI" satırı).
+2. **Piyasa:** kaynakların ortalama olasılığı ≥ marjsız piyasa olasılığı (aksi halde uzlaşı var ama değer yok → "zayıf").
+3. **Model:** modelin kapsadığı maçlarda model edge'i belirgin negatif olmamalı (≥ −3 puan).
+Kaynaklar ile model çelişirse maç alınmaz. Her gün kaynak bazında isabet istatistik.md'de tutulur; isabeti düşük kaynakların ağırlığı azaltılır.

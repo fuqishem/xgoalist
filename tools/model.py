@@ -38,6 +38,10 @@ EXTRA = {
     "Russia: Premier League": "RUS", "Sweden: Allsvenskan": "SWE", "Switzerland: Super League": "SWZ",
     "USA: MLS": "USA",
 }
+ESPN_MAP = {"eng.1": "E0", "eng.2": "E1", "eng.3": "E2", "eng.4": "E3", "eng.5": "EC", "sco.1": "SC0", "sco.2": "SC1",
+            "ger.1": "D1", "ger.2": "D2", "ita.1": "I1", "ita.2": "I2", "esp.1": "SP1", "esp.2": "SP2", "fra.1": "F1", "fra.2": "F2",
+            "ned.1": "N1", "bel.1": "B1", "por.1": "P1", "tur.1": "T1", "gre.1": "G1", "aut.1": "AUT", "den.1": "DNK", "nor.1": "NOR",
+            "swe.1": "SWE", "usa.1": "USA", "mex.1": "MEX", "bra.1": "BRA", "arg.1": "ARG", "jpn.1": "JPN", "sui.1": "SWZ", "rus.1": "RUS"}
 HALF_LIFE = 110.0
 RHO = -0.08
 _cache = {}
@@ -170,11 +174,15 @@ def run(day, as_csv=False):
     start = dt.datetime(d.year, d.month, d.day, tzinfo=veri.TR)
     end = start + dt.timedelta(days=1, hours=8)
     fixtures = [x for dd in (d, d + dt.timedelta(days=1)) for x in veri.betexplorer_day(dd) if start <= x["utc"] < end]
+    # ESPN'den gelen büyük lig maçlarını da ekle (betexplorer listesi kısmi gelebiliyor)
+    for x in [x for dd in (d, d + dt.timedelta(days=1)) for x in veri.espn_day(dd) if start <= x["utc"] < end]:
+        if x["o1"] and not any(veri.similar(x["ev"], f["ev"]) and veri.similar(x["dep"], f["dep"]) for f in fixtures):
+            fixtures.append(x)
     fd = list(csv.DictReader(io.StringIO(veri.get("https://www.football-data.co.uk/fixtures.csv").lstrip("﻿"))))
     out = []
     fitted = {}
     for f in fixtures:
-        code = MAIN.get(f["lig"]) or EXTRA.get(f["lig"])
+        code = MAIN.get(f["lig"]) or EXTRA.get(f["lig"]) or ESPN_MAP.get(f["lig"].replace("ESPN ", ""))
         if not code:
             continue
         if code not in fitted:
