@@ -2,9 +2,9 @@
 
 | Bölüm | Gün | Tutan kupon | Tekil seçim isabeti |
 |-------|-----|-------------|---------------------|
-| 1) Günün 10 maçı | 4 | 0/4 | 26/40 (%65) |
-| 2) 3 x 10 oran | 4 | 3/12 | 38/61 (%62) |
-| 3) Bahis sihirbazı | 4 | 3/12 maç | 3/12 |
+| 1) Günün 10 maçı | 6 | 0/6 | 35/60 (%58) |
+| 2) 3 x 10 oran | 6 | 3/18 | - |
+| 3) Bahis sihirbazı | 6 | 4/18 maç | 4/18 |
 | 4) Basket | 1 | 0/1 | 2/4 (+1 bekliyor) |
 
 ## Pazar tipi
@@ -34,9 +34,18 @@
 | 25.11 | Millwall MS2 3.53 | ❌ | 0.6 | 0 |
 | 25.11 | Watford–Blackburn 2.5 Alt 1.92 | ✅ | 1.3 | 2.50 |
 | 25.11 | Birmingham MS2 2.29 | ✅ | 0.9 | 2.06 |
-Toplam: yatırılan 5.0, dönen 4.56, ROI −%9 (5 bahis; anlamlı sonuç için 200+ bahis gerekir).
+| 04.12 | Montpellier–Nantes 2.5 Alt 1.76 | ✅ | 1.7 | 2.99 |
+| 04.12 | Sheffield–West Ham 2.5 Üst 1.88 | ❌ | 1.2 | 0 |
+| 05.12 | Gateshead–Hornchurch 2.5 Alt 2.02 | ❌ | 2.0 | 0 |
+| 05.12 | Yeovil MS1 1.95 | ❌ | 1.6 | 0 |
+| 05.12 | Worthing MS1 1.73 | ✅ | 1.1 | 1.90 |
+| 05.12 | Rapid MS1 2.12 | ❌ | 1.0 | 0 |
+| 05.12 | Brentford MS1 3.23 | ❌ | 0.9 | 0 |
+Toplam (12 bahis): yatırılan 14.5, dönen 9.45, ROI −%35. Küçük örnek; model 2.5 Alt/Üst ve National League değerlerinde zayıf görünüyor → bu pazarlarda payı yarıya indir.
 
 - (25.11) Bet builder 0/3: "dev favori + KG + Üst" üç maçta da bir ayaktan yattı (favori ya berabere kaldı ya gol yemedi). BB'de 3 ayak yerine 2 güçlü ayak + 1 oyuncu/korner pazarı dene.
 - (25.11) Çifte şans yine iyi (4/4). EuroLeague'de deplasman favorileri (Dubai, Efes) yattı.
 - (26.11) Kupon A ve B tuttu (Avrupa kupaları, SM tahmini + sakatlık verisiyle seçilen deplasman/ev favorileri 11/11). Kupon C (düşük bilgili ligler) yine yattı → düşük bilgili kuponu bırak, bilgisi bol maçlarla kur.
 - (26.11) "MS1 & 3.5 Alt" iki maçta da yattı (0-0, 4-0); bu kombinasyonu kullanma. 10'luk listede 4 ayak 1.30-1.35 favoriden yattı: 10 ayaklı kupon matematiksel olarak zor (Benham uyarısı).
+- (05.12) Kötü gün: 10'luk listede 3/10, 1.28-1.53 favorilerin 7'si kazanamadı (Inter 4-4, Napoli 0-1, Porto 2-2). SM tahminleri favorilerde aşırı iyimser olabilir; çifte şans tercih edilmeli.
+- (04-05.12) Benham değer bahisleri 12'de 3 (ROI −%35). National League ve Alt/Üst değerleri yattı. Kural: model edge'i yalnızca SM/haberle çelişmiyorsa oyna, National League'de pay yarıya.

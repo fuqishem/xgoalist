@@ -83,6 +83,42 @@ def fotmob_day(d):
     return out
 
 
+ESPN_LEAGUES = ["eng.1", "eng.2", "eng.3", "eng.4", "eng.5", "eng.fa", "eng.league_cup", "sco.1", "sco.2", "ger.1", "ger.2", "ger.3",
+                "ita.1", "ita.2", "esp.1", "esp.2", "esp.copa_del_rey", "fra.1", "fra.2", "ned.1", "ned.2", "por.1", "bel.1", "tur.1",
+                "gre.1", "aut.1", "sui.1", "den.1", "nor.1", "swe.1", "rus.1", "ksa.1", "usa.1", "mex.1", "bra.1", "arg.1", "col.1",
+                "chi.1", "jpn.1", "aus.1", "uefa.champions", "uefa.europa", "uefa.europa.conf", "caf.champions", "afc.champions",
+                "conmebol.libertadores", "conmebol.sudamericana"]
+
+
+def espn_day(d):
+    """FotMob yedeği: ESPN futbol skorbordu (fikstür, skor, DraftKings 1X2 ve 2.5 çizgisi)."""
+    def conv(a):
+        try:
+            v = int(str(a).replace("+", ""))
+            return f"{1 + (v / 100 if v > 0 else 100 / -v):.2f}"
+        except Exception:
+            return ""
+    out = []
+    for lg in ESPN_LEAGUES:
+        j = getj(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard?dates={d:%Y%m%d}") or {}
+        for e in j.get("events", []):
+            try:
+                c = e["competitions"][0]
+                utc = dt.datetime.fromisoformat(c["date"].replace("Z", "+00:00"))
+                tm = {x["homeAway"]: x for x in c["competitors"]}
+                o = (c.get("odds") or [{}])[0] or {}
+                ml = o.get("moneyline") or {}
+                g = lambda s: conv((((ml.get(s) or {}).get("close") or {}).get("odds")))
+                st = c.get("status", {}).get("type", {})
+                out.append(dict(utc=utc, lig=f"ESPN {lg}", lig_id="", ev=tm["home"]["team"]["displayName"], dep=tm["away"]["team"]["displayName"],
+                                id=f"espn{e['id']}", bitti=st.get("completed"), iptal=st.get("name") in ("STATUS_POSTPONED", "STATUS_CANCELED"),
+                                skor=f"{tm['home'].get('score', '')} - {tm['away'].get('score', '')}" if st.get("completed") else "",
+                                o1=g("home"), ox=g("draw"), o2=g("away")))
+            except Exception:
+                continue
+    return out
+
+
 def cmd_futbol(day):
     d = dt.date.fromisoformat(day)
     days = [d - dt.timedelta(days=1), d, d + dt.timedelta(days=1)]
@@ -90,6 +126,10 @@ def cmd_futbol(day):
     end = start + dt.timedelta(days=1, hours=8)  # TR gecesi/sabaha karşı Amerika maçları dahil
     bx = [x for dd in days for x in betexplorer_day(dd) if start <= x["utc"] < end]
     fm = [x for dd in days for x in fotmob_day(dd) if start <= x["utc"] < end]
+    if not fm:  # FotMob erişilemezse ESPN
+        print("# FotMob erişilemedi, ESPN yedeği kullanılıyor", file=sys.stderr)
+        seen = set()
+        fm = [x for dd in days for x in espn_day(dd) if start <= x["utc"] < end and not (x["id"] in seen or seen.add(x["id"]))]
     used = set()
     rows = []
     for b in bx:
@@ -100,7 +140,7 @@ def cmd_futbol(day):
         rows.append(dict(b, id=hit["id"] if hit else "", lig_id=hit["lig_id"] if hit else ""))
     for f in fm:
         if f["id"] not in used and not f["iptal"]:
-            rows.append(dict(f, o1="", ox="", o2=""))
+            rows.append(dict(f, o1=f.get("o1", ""), ox=f.get("ox", ""), o2=f.get("o2", "")))
     rows.sort(key=lambda r: r["utc"])
     w = csv.writer(sys.stdout)
     w.writerow(["tr_saat", "lig", "ev", "deplasman", "1", "X", "2", "fotmob_id", "fotmob_lig_id"])
@@ -276,6 +316,13 @@ def cmd_sonuc(day):
                 if start <= utc < end:
                     sc = st.get("scoreStr") or ("İPTAL/ERTELENDİ" if st.get("cancelled") else "oynanmadı")
                     print(f"{utc.astimezone(TR):%d.%m %H:%M} | {lg.get('name')} | {m['home']['name']} {sc} {m['away']['name']} | id {m['id']}")
+    seen = set()
+    for dd in (d - dt.timedelta(days=1), d, d + dt.timedelta(days=1)):  # ESPN (FotMob yedeği)
+        for x in espn_day(dd):
+            if start <= x["utc"] < end and x["id"] not in seen:
+                seen.add(x["id"])
+                sc = x["skor"] or ("İPTAL/ERTELENDİ" if x["iptal"] else "oynanmadı")
+                print(f"{x['utc'].astimezone(TR):%d.%m %H:%M} | {x['lig']} | {x['ev']} {sc} {x['dep']}")
     for sport in ("nba", "mens-college-basketball"):
         for dd in (d, d + dt.timedelta(days=1)):
             j = getj(f"https://site.api.espn.com/apis/site/v2/sports/basketball/{sport}/scoreboard?dates={dd:%Y%m%d}&limit=300&groups=50") or {}
