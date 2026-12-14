@@ -21,3 +21,9 @@ Bir seçim ancak üç şart birlikte sağlanırsa alınır:
 2. **Piyasa:** kaynakların ortalama olasılığı ≥ marjsız piyasa olasılığı (aksi halde uzlaşı var ama değer yok → "zayıf").
 3. **Model:** modelin kapsadığı maçlarda model edge'i belirgin negatif olmamalı (≥ −3 puan).
 Kaynaklar ile model çelişirse maç alınmaz. Her gün kaynak bazında isabet istatistik.md'de tutulur; isabeti düşük kaynakların ağırlığı azaltılır.
+
+## Günlük format (14.12.2026'dan itibaren)
+"Günlük tahmin" = yalnızca futbol, ~10 oranlık (9.5-11) en fazla 4 kupon; yeterli nitelikli maç yoksa daha az.
+Kurallar aynı: yalnızca TR 14:00 sonrası (gün içinde istenirse henüz başlamamış maçlar), her maç tek kuponda,
+çok kaynaklı uzlaşı + piyasa + model şartı; MS/ÇŞ yanında KG, Alt/Üst, korner pazarları da kullanılır
+(Alt/Üst: model + Statarea + son 10 maç; korner: `model.py istat` ortalamaları).
