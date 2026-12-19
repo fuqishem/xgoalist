@@ -50,3 +50,12 @@ Toplam (12 bahis): yatırılan 14.5, dönen 9.45, ROI −%35. Küçük örnek; m
 - (05.12) Kötü gün: 10'luk listede 3/10, 1.28-1.53 favorilerin 7'si kazanamadı (Inter 4-4, Napoli 0-1, Porto 2-2). SM tahminleri favorilerde aşırı iyimser olabilir; çifte şans tercih edilmeli.
 - (04-05.12) Benham değer bahisleri 12'de 3 (ROI −%35). National League ve Alt/Üst değerleri yattı. Kural: model edge'i yalnızca SM/haberle çelişmiyorsa oyna, National League'de pay yarıya.
 - (04-05.12) Basket kuponları 7/8 ve 5/7 ile birer ayaktan yattı (EuroLeague deplasman favorisi Zalgiris/Dubai maçı, ACB/LNB ev favorileri). 7-8 ayaklı basket kuponlarında bir ayağın yatma ihtimali yüksek → 5-6 ayağa düşür.
+
+## Yeni format (4 × ~10 oran, çok kaynaklı uzlaşı) takibi
+| Tarih | Kupon | Sonuç | Not |
+|---|---|---|---|
+| 18.12 | K1 (büyük ligler) | ❌ 3/5 | Bayern MS1&2.5Ü 2-0 (Üst tutmadı), Raith 1-1 |
+| 18.12 | K2 (uzlaşı + model, KG/Alt dahil) | ✅ ≈10.9 | 6/6 |
+| 18.12 | K3 (az bilgili ligler) | ❌ 3/5 | Patro Eisden, Caernarfon |
+- (18.12) "Az bilgili lig" kuponu yine yattı (önceki 3 denemenin de hepsi yattı). Kural: sadece 2-3 kaynaklı ve modelsiz maçlardan kupon kurma; en az 4 kaynak veya model desteği şart.
+- (18.12) "Favori MS1 & 2.5 Üst" birleşimi favori kazandığı halde Üst'ten yattı (Bayern 2-0). Bu birleşimi yalnızca model 2.5Ü ≥%75 VE rakip savunması zayıfsa kullan.
