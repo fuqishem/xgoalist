@@ -37,10 +37,17 @@ Kurallar aynı: yalnızca TR 14:00 sonrası (gün içinde istenirse henüz başl
 - Oran aralığına göre ROI: 1.30 altı ≈ −%1, 1.30-1.60 ≈ −%1, 1.60-2.00 −%3, 2.00-2.50 −%5, 4+ −%18.
 - Tahmin sitelerinin geçmişi olmadığı için uzlaşı kuralı test EDİLEMEDİ.
 
-1. Model ne seçim ne veto için kullanılır; yalnızca bilgi.
-2. Değer/Kelly listesi verilmez.
-3. Ayaklar öncelikle 1.20-1.60 oranlı favorilerden; 2.00 üstü seçim istisna.
-4. Her ayağa "en az oran" yazılır (marjsız adil oran). Bets10 bunun altındaysa ayak beklenen değerde kaybettirir.
-5. Kaynak uzlaşısı (≥4 kaynak, ≥%75) sürer ama kanıtlanmamış sayılır; `kayit/` günlüğü + `kaynaklar.py karne` ile ölçülür. Birkaç yüz maçta piyasayı geçemeyen kaynak çıkarılır.
-6. Favorinin eksikleri `kadro.py` ile kontrol edilir (bilgi amaçlı, etkisi ölçülmedi).
-7. Her "günlük tahmin"de önceki kuponların sonucu işlenir.
+### Kupon kriterleri (kullanıcının belirlediği, DEĞİŞMEZ)
+En fazla 4 kupon, her biri ~10 oran; nitelikli maç yetmezse daha az. Yalnız futbol, TR 14:00 sonrası, her maç tek kuponda.
+Tüm pazarlar (MS, ÇŞ, KG, Alt/Üst, korner, kombinasyon). Yalnızca favorilere yönelme yok.
+
+### Yöntem
+1. Model ne seçim ne veto için kullanılır. Değer/Kelly listesi verilmez.
+2. Seçim: kaynak uzlaşısı (≥4 kaynak, ≥%75). Kanıtlanmadı; `kayit/` + `kaynaklar.py karne` ile ölçülür.
+3. Adil oran `pazar.py`: piyasanın 1X2 ve Alt/Üst oranından KG, çizgi, kombinasyon. 35.871 maçta tahmin/gerçek farkı genelde ≤2 puan. "~" tahmini oranların yerine geçer; her ayağa adil oran yazılır.
+4. Oran hareketi: maç öncesi ortalama fiyattan kapanışa ≥%5 düşen favoriler (1.60-2.50) düşüşten ÖNCEKİ fiyattan +%5..+%11, düşmüş fiyattan ≈ −%5..+%1; ≥%5 yükselenler −%7..−%12. Yani Bets10 düşüşü henüz yansıtmadıysa öncelik ver; oranı ≥%5 yükselen seçimi alma.
+5. Korner: iki takımın son-10 ortalaması → 9.5 Üst: <9 %44, 9-10 %49, 10-11 %55, 11-12 %58, 12+ %66.
+6. Kullanılmayacak sinyaller (testte kaybettirdi): son 10 maç Üst/Alt yüzdesi, xG'ye/şuta göre "şanslı-şanssız" takım, model edge'i.
+7. Favorinin eksikleri `kadro.py` ile kontrol edilir.
+8. Her "günlük tahmin"de önceki kuponların sonucu işlenir.
+Sıra: `kaynaklar.py uzlasi <gün>` → `aday.py <gün>` → `kadro.py <lig>`.

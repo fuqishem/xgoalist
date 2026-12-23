@@ -108,8 +108,10 @@ def src_sportsmole(limit=60):
     idx = veri.get("https://www.sportsmole.co.uk/football/preview/")
     links = sorted(set(re.findall(r'href="(/football/[^"]*preview/[^"]*\.html)"', idx)))[:limit]
     out = []
-    for l in links:
-        t = flat(veri.get("https://www.sportsmole.co.uk" + l))
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(4) as ex:
+        sayfa = list(ex.map(lambda l: flat(veri.get("https://www.sportsmole.co.uk" + l)), links))
+    for t in sayfa:
         m = re.search(r"We say: \| ([^|]+?) (\d+)-(\d+) ([^|]+?) \|", t) or re.search(r"We say: ([A-Z][^|]{2,40}?) (\d+)-(\d+) ([A-Z][^|]{2,40}?) ", t)
         if m:
             h, g1, g2, a = m.groups()

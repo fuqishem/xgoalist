@@ -99,8 +99,10 @@ def espn_day(d):
         except Exception:
             return ""
     out = []
-    for lg in ESPN_LEAGUES:
-        j = getj(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard?dates={d:%Y%m%d}") or {}
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(8) as ex:
+        sayfa = list(ex.map(lambda lg: getj(f"https://site.api.espn.com/apis/site/v2/sports/soccer/{lg}/scoreboard?dates={d:%Y%m%d}") or {}, ESPN_LEAGUES))
+    for lg, j in zip(ESPN_LEAGUES, sayfa):
         for e in j.get("events", []):
             try:
                 c = e["competitions"][0]
