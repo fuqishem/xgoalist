@@ -27,3 +27,20 @@ Kaynaklar ile model çelişirse maç alınmaz. Her gün kaynak bazında isabet i
 Kurallar aynı: yalnızca TR 14:00 sonrası (gün içinde istenirse henüz başlamamış maçlar), her maç tek kuponda,
 çok kaynaklı uzlaşı + piyasa + model şartı; MS/ÇŞ yanında KG, Alt/Üst, korner pazarları da kullanılır
 (Alt/Üst: model + Statarea + son 10 maç; korner: `model.py istat` ortalamaları).
+
+## GERİYE DÖNÜK TEST VE YENİ KURALLAR (23.12.2026) — yukarıdaki çelişen maddelerin yerine geçer
+`tools/backtest.py`: 20 lig, 2022/23–2026/27, 29.856 maç; her maç yalnızca önceki maçlarla tahmin edildi.
+- Model piyasadan zayıf (1X2 log-kayıp 1.017 / 0.995). 10 ayarda en iyi model payı %0: piyasaya bilgi eklemiyor.
+- "Değer" bahisleri (EV ≥ +%3): 12.223 bahis, ROI −%14.8 (±2.7); her sezon negatif. Kelly payı önerileri geçersiz.
+- 1.25-2.50 arasında modelin piyasadan ≥7 puan yüksek gördükleri −%8; ≥10 puan düşük gördükleri +%1 (±3.5): model vetosu da ters çalışıyordu.
+- Modelle Alt/Üst seçimi −%5 ile −%9. Çifte şans −%5; modelin desteklediği çifte şans −%7.
+- Oran aralığına göre ROI: 1.30 altı ≈ −%1, 1.30-1.60 ≈ −%1, 1.60-2.00 −%3, 2.00-2.50 −%5, 4+ −%18.
+- Tahmin sitelerinin geçmişi olmadığı için uzlaşı kuralı test EDİLEMEDİ.
+
+1. Model ne seçim ne veto için kullanılır; yalnızca bilgi.
+2. Değer/Kelly listesi verilmez.
+3. Ayaklar öncelikle 1.20-1.60 oranlı favorilerden; 2.00 üstü seçim istisna.
+4. Her ayağa "en az oran" yazılır (marjsız adil oran). Bets10 bunun altındaysa ayak beklenen değerde kaybettirir.
+5. Kaynak uzlaşısı (≥4 kaynak, ≥%75) sürer ama kanıtlanmamış sayılır; `kayit/` günlüğü + `kaynaklar.py karne` ile ölçülür. Birkaç yüz maçta piyasayı geçemeyen kaynak çıkarılır.
+6. Favorinin eksikleri `kadro.py` ile kontrol edilir (bilgi amaçlı, etkisi ölçülmedi).
+7. Her "günlük tahmin"de önceki kuponların sonucu işlenir.

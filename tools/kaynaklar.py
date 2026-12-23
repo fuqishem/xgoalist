@@ -3,6 +3,7 @@
 
 Kullanım (repo kökünden):
   python3 -I tools/kaynaklar.py uzlasi 2026-12-06        # günün maçları için tüm kaynakların tahmini + uzlaşı
+  python3 -I tools/kaynaklar.py karne                    # kaynakların gerçek isabeti (kayit/ günlüğünden)
   python3 -I tools/kaynaklar.py uzlasi 2026-12-06 --hepsi # uzlaşısı zayıf maçları da göster
 
 Kaynaklar (hepsi herkese açık sayfalar; 403 veren sitelere girilmez):
@@ -124,6 +125,58 @@ def match(rows, h, a):
     return next((r for r in rows if veri.similar(r["ev"], h) and veri.similar(r["dep"], a)), None)
 
 
+LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kayit")
+
+
+def kaydet(day, fixtures, data):
+    """Başlamamış maçlar için her kaynağın tahminini ve oranları kayit/<gün>.csv'ye ekler (ileride test için)."""
+    os.makedirs(LOG, exist_ok=True)
+    now, p = dt.datetime.now(veri.TR), os.path.join(LOG, day + ".csv")
+    new = not os.path.exists(p)
+    with open(p, "a", newline="") as fh:
+        w = csv.writer(fh)
+        if new:
+            w.writerow(["kayit_ani", "tr_saat", "lig", "ev", "dep", "o1", "ox", "o2", "kaynak", "p1", "px", "p2", "oy", "ust25", "kg"])
+        for f in fixtures:
+            t = dt.datetime.strptime(f"{day[:4]}.{f['tr_saat']}", "%Y.%d.%m %H:%M").replace(tzinfo=veri.TR)
+            if t.month < int(day[5:7]):
+                t = t.replace(year=t.year + 1)
+            if t <= now:
+                continue
+            for name, rows in data.items():
+                r = match(rows, f["ev"], f["deplasman"])
+                if r:
+                    w.writerow([now.strftime("%F %H:%M"), f["tr_saat"], f["lig"], f["ev"], f["deplasman"], f["1"], f["X"], f["2"], name,
+                                *(r.get("p") or ("", "", "")), r.get("oy") or "", r.get("o25", ""), r.get("kg", "")])
+
+
+def karne():
+    """Kayıtlı kaynak tahminlerini ESPN skorlarıyla karşılaştırır: isabet, log-kayıp (piyasaya karşı), eşit pay ROI."""
+    import glob, math
+    S = {}
+    for p in sorted(glob.glob(os.path.join(LOG, "*.csv"))):
+        d = dt.date.fromisoformat(os.path.basename(p)[:-4])
+        sk = [x for k in (0, 1) for x in veri.espn_day(d + dt.timedelta(days=k)) if x["skor"]]
+        son = {(r["ev"], r["dep"], r["kaynak"]): r for r in csv.DictReader(open(p))}  # maç başına son kayıt
+        for r in son.values():
+            m = match(sk, r["ev"], r["dep"])
+            if not m or not r["o1"]:
+                continue
+            a, b = map(int, m["skor"].split(" - ")); x = "1X2".index(sgn(a, b))
+            o = [float(r[k]) for k in ("o1", "ox", "o2")]; s = sum(1 / v for v in o)
+            pr = [float(r[k]) for k in ("p1", "px", "p2")] if r["p1"] else None
+            i = "1X2".index(r["oy"]) if r["oy"] else pr.index(max(pr)) if pr else None
+            if i is None:
+                continue
+            S.setdefault(r["kaynak"], []).append((i == x, o[i] * (i == x) - 1, -math.log(max(pr[x], .01)) if pr else None, -math.log(1 / o[x] / s)))
+    for k, v in sorted(S.items()):
+        q = [(c, e) for *_, c, e in v if c is not None]
+        ll = f" | log-kayıp {sum(c for c, _ in q) / len(q):.3f} (piyasa {sum(e for _, e in q) / len(q):.3f})" if q else ""
+        print(f"{k}: {len(v)} maç, isabet %{100 * sum(z[0] for z in v) / len(v):.0f}, ROI %{100 * sum(z[1] for z in v) / len(v):+.0f}{ll}")
+    if not S:
+        print("henüz sonuçlanmış kayıt yok")
+
+
 def uzlasi(day, hepsi=False):
     d = dt.date.fromisoformat(day)
     # günün maçları (veri.py futbol çıktısı)
@@ -143,6 +196,7 @@ def uzlasi(day, hepsi=False):
             data[name] = []
             print(f"# {name} hata: {e}", file=sys.stderr)
     print("# kaynak başına satır: " + ", ".join(f"{k}={len(v)}" for k, v in data.items()), file=sys.stderr)
+    kaydet(day, fixtures, data)
     res = []
     for f in fixtures:
         h, a = f["ev"], f["deplasman"]
@@ -184,6 +238,8 @@ def uzlasi(day, hepsi=False):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["karne"]:
+        karne(); sys.exit()
     if len(sys.argv) < 3:
         print(__doc__); sys.exit(1)
     if sys.argv[1] == "uzlasi":

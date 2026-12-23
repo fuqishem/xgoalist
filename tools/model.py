@@ -13,7 +13,8 @@ Yöntem:
   - Çıktı: model olasılıkları (1/X/2, 2.5 Üst, KG Var), marjı temizlenmiş piyasa olasılıkları,
     edge = model - piyasa, ve %50 model + %50 piyasa karışımı ("adil oran").
   - Pazar oranları betexplorer (1X2) ve football-data fixtures.csv (Alt/Üst) kaynaklıdır.
-Uyarı: Model kaba bir referanstır; kadro/eksik/motivasyon bilgisini içermez. Büyük edge'ler
+UYARI: backtest'te bu modelin seçimleri kaybettirdi (STRATEJI.md); seçim ya da veto için kullanma.
+Model kaba bir referanstır; kadro/eksik/motivasyon bilgisini içermez. Büyük edge'ler
 çoğu zaman modelin bilmediği bir haberden kaynaklanır, kontrol etmeden oynama.
 """
 import csv, datetime as dt, io, math, os, sys
@@ -235,7 +236,7 @@ def run(day, as_csv=False):
                 vals.append((pm * odd - 1, o, lab, odd, pm))
     vals = [v for v in vals if v[0] >= 0.03 and not v[1]["az_veri"]]
     vals.sort(key=lambda v: -v[0])
-    if not as_csv:
+    if "--deger" in sys.argv:  # backtest: bu liste 12.223 bahiste ROI -%15; seçimde KULLANMA
         print("# DEĞER LİSTESİ (Benham: yalnızca EV>+%3; olasılık = %50 model + %50 marjsız piyasa; pay = çeyrek Kelly, kasanın %'si)")
         for ev, o, lab, odd, pm in vals[:25]:
             b = odd - 1
