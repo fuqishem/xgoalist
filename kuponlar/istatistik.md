@@ -59,3 +59,15 @@ Toplam (12 bahis): yatırılan 14.5, dönen 9.45, ROI −%35. Küçük örnek; m
 | 18.12 | K3 (az bilgili ligler) | ❌ 3/5 | Patro Eisden, Caernarfon |
 - (18.12) "Az bilgili lig" kuponu yine yattı (önceki 3 denemenin de hepsi yattı). Kural: sadece 2-3 kaynaklı ve modelsiz maçlardan kupon kurma; en az 4 kaynak veya model desteği şart.
 - (18.12) "Favori MS1 & 2.5 Üst" birleşimi favori kazandığı halde Üst'ten yattı (Bayern 2-0). Bu birleşimi yalnızca model 2.5Ü ≥%75 VE rakip savunması zayıfsa kullan.
+
+### Yeni format özeti (14-21.12, sonuçlar 23.12'de işlendi)
+| Tarih | Kupon | Tutan | Ayak isabeti |
+|---|---|---|---|
+| 14.12 | 4 | 1 (K1 ≈10.0) | 13/19 |
+| 18.12 | 3 | 1 (K2 ≈10.9) | 12/16 |
+| 19.12 | 4 | 0 | 5/18 |
+| 20.12 | 4 | 1 (K1 ≈10.3) | 12/17 |
+| 21.12 | 1 | 0 | - |
+Toplam 16 kupon, 3 tutan; eşit payla 16 birim yatırılıp ≈31.2 dönerdi. Örnek çok küçük, büyük ölçüde şans olabilir.
+- "MS & 2.5 Üst" birleşimi 2/4 (Bayern ve PSV favori kazandığı halde yattı).
+- DÜZELTME: "az bilgili lig kuponlarının hepsi yattı" notu yanlış; 23.11 Kupon C tutmuştu.
