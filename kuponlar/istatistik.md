@@ -71,3 +71,4 @@ Toplam (12 bahis): yatırılan 14.5, dönen 9.45, ROI −%35. Küçük örnek; m
 Toplam 16 kupon, 3 tutan; eşit payla 16 birim yatırılıp ≈31.2 dönerdi. Örnek çok küçük, büyük ölçüde şans olabilir.
 - "MS & 2.5 Üst" birleşimi 2/4 (Bayern ve PSV favori kazandığı halde yattı).
 - DÜZELTME: "az bilgili lig kuponlarının hepsi yattı" notu yanlış; 23.11 Kupon C tutmuştu.
+- 23.12: 1 kupon (2 ayak, ≈4.7), yattı (1/2). 24.12: kupon yok.
