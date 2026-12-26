@@ -29,6 +29,8 @@ def eksikler(code):
     out = {}
     for page in ("verletztespieler", "sperrenausfaelle"):
         for cl, pl, td in rows(page, code):
+            if page == "sperrenausfaelle" and not any(re.search("[A-Za-z]{4}", x) for x in td):
+                continue  # yalnızca kart sayısı: ceza sınırındaki oyuncu, cezalı değil
             v = max([deger(x) for x in td] or [0])
             out.setdefault(cl, {}).setdefault(pl, (v, " ".join(x for x in td if not deger(x))))
     return out
